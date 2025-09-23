@@ -3,19 +3,21 @@ CURRENT_DIR=$(shell pwd)
 .PHONY: client-gen
 # generate clientset
 client-gen:
-	client-gen --clientset-name kubevirt \
-		--input-base kubevirt.io/api \
-		--input core/v1,export/v1alpha1,export/v1beta1,snapshot/v1alpha1,snapshot/v1beta1,instancetype/v1alpha1,instancetype/v1alpha2,instancetype/v1beta1,pool/v1alpha1,migrations/v1alpha1,clone/v1alpha1,clone/v1beta1 \
-		--output-dir $(CURRENT_DIR) \
-		--output-pkg github.com/otterscale/kubevirt-client-go \
-		--go-header-file $(CURRENT_DIR)/boilerplate.go.txt
+	client-gen --clientset-name=kubevirt \
+		--fake-clientset=false \
+		--input-base=kubevirt.io/api \
+		--input=core/v1,export/v1alpha1,export/v1beta1,snapshot/v1alpha1,snapshot/v1beta1,instancetype/v1alpha1,instancetype/v1alpha2,instancetype/v1beta1,pool/v1alpha1,migrations/v1alpha1,clone/v1alpha1,clone/v1beta1 \
+		--output-dir=$(CURRENT_DIR) \
+		--output-pkg=github.com/otterscale/kubevirt-client-go \
+		--go-header-file=$(CURRENT_DIR)/boilerplate.go.txt
 
-	client-gen --clientset-name containerizeddataimporter \
-		--input-base kubevirt.io/containerized-data-importer-api/pkg/apis \
-		--input core/v1beta1,upload/v1beta1 \
-		--output-dir $(CURRENT_DIR) \
-		--output-pkg github.com/otterscale/kubevirt-client-go \
-		--go-header-file $(CURRENT_DIR)/boilerplate.go.txt
+	client-gen --clientset-name=containerizeddataimporter \
+		--fake-clientset=false \
+		--input-base=kubevirt.io/containerized-data-importer-api/pkg/apis \
+		--input=core/v1beta1,upload/v1beta1 \
+		--output-dir=$(CURRENT_DIR) \
+		--output-pkg=github.com/otterscale/kubevirt-client-go \
+		--go-header-file=$(CURRENT_DIR)/boilerplate.go.txt
 
 .PHONY: help
 # show help

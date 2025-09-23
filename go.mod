@@ -3,6 +3,7 @@ module github.com/otterscale/kubevirt-client-go
 go 1.25.1
 
 require (
+	github.com/gorilla/websocket v1.5.3
 	k8s.io/apimachinery v0.32.5
 	k8s.io/client-go v0.32.5
 	kubevirt.io/api v1.6.1
